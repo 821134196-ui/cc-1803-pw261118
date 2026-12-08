@@ -1,0 +1,1087 @@
+{
+  "schema": "lab05-review/1",
+  "evidence_path": "evidence/lab05-evidence.json",
+  "evidence_bytes": 9348,
+  "budget_bytes": 49152,
+  "isolation": {
+    "unit": "run_id",
+    "run_ids": [
+      "run1-normal",
+      "run2-edge",
+      "run3-early"
+    ],
+    "root_pids": [
+      775,
+      777,
+      779
+    ],
+    "rule": "所有箱号/pid/记录引用均限定在单个 run 内；不跨 run 关联箱号"
+  },
+  "verdicts": {
+    "success": [
+      "run1-normal"
+    ],
+    "rejected": [
+      "run2-edge"
+    ],
+    "unfinished": [
+      "run3-early"
+    ],
+    "indeterminate": []
+  },
+  "runs": [
+    {
+      "run_id": "run1-normal",
+      "mode": "normal",
+      "nonce": "2ea20741161c2e0f",
+      "pids": {
+        "root_parent_controller": 775,
+        "forked_child_controller": 776
+      },
+      "terminal_stdout": "trial ended\n",
+      "box_namespace": {
+        "root_station": 1,
+        "root_local_id": 558,
+        "child_station": 2,
+        "child_local_id": 864,
+        "same_number_near_switch": false
+      },
+      "verdict": "success",
+      "verdict_zh": "成功交接",
+      "design_mode_expected": "success",
+      "design_consistent": true,
+      "checks": {
+        "root_read_is_a": true,
+        "child_read_is_b": true,
+        "wire_parent_write_a": true,
+        "wire_child_read_a": true,
+        "wire_child_write_b": true,
+        "wire_parent_read_b": true,
+        "child_confirm_matches_a": true,
+        "root_confirm_matches_b": true,
+        "both_end": true,
+        "both_exit_zero": true,
+        "terminal_identical": true
+      },
+      "exit_codes": {
+        "root": 0,
+        "child": 0
+      },
+      "counts": {
+        "ticks": 6,
+        "xfers": 6,
+        "events": 15
+      },
+      "basis": [
+        {
+          "claim": "初始交接双向闭环：父侧(station 1) READ 自有箱号 558 并经 wire 发给子侧；子侧(station 2) READ 自有箱号 864；两侧 CONFIRM 的样本分别等于对端 READ 箱号（子确认 558、父确认 864）",
+          "refs": [
+            {
+              "run": "run1-normal",
+              "kind": "tick",
+              "record_seq": 2,
+              "tick_index": 1,
+              "pid": 775,
+              "station": 1,
+              "phase": 0,
+              "epoch": 0,
+              "action": 1,
+              "action_name": "READ",
+              "sample": 558,
+              "note": "父 READ 本地号"
+            },
+            {
+              "run": "run1-normal",
+              "kind": "tick",
+              "record_seq": 5,
+              "tick_index": 2,
+              "pid": 776,
+              "station": 2,
+              "phase": 0,
+              "epoch": 0,
+              "action": 1,
+              "action_name": "READ",
+              "sample": 864,
+              "note": "子 READ 本地号"
+            },
+            {
+              "run": "run1-normal",
+              "kind": "tick",
+              "record_seq": 6,
+              "tick_index": 3,
+              "pid": 776,
+              "station": 2,
+              "phase": 1,
+              "epoch": 0,
+              "action": 2,
+              "action_name": "CONFIRM",
+              "sample": 558,
+              "note": "子 CONFIRM 收到的父号"
+            },
+            {
+              "run": "run1-normal",
+              "kind": "tick",
+              "record_seq": 10,
+              "tick_index": 5,
+              "pid": 775,
+              "station": 1,
+              "phase": 1,
+              "epoch": 0,
+              "action": 2,
+              "action_name": "CONFIRM",
+              "sample": 864,
+              "note": "父 CONFIRM 收到的子号"
+            },
+            {
+              "run": "run1-normal",
+              "kind": "xfer",
+              "record_seq": 3,
+              "xfer_index": 1,
+              "pid": 775,
+              "dir": "write",
+              "fd": 4,
+              "value": 558,
+              "hex": "0000022e",
+              "return_addr": null,
+              "note": ""
+            },
+            {
+              "run": "run1-normal",
+              "kind": "xfer",
+              "record_seq": 4,
+              "xfer_index": 2,
+              "pid": 776,
+              "dir": "read",
+              "fd": 3,
+              "value": 558,
+              "hex": "0000022e",
+              "return_addr": "0x4011d7",
+              "note": ""
+            },
+            {
+              "run": "run1-normal",
+              "kind": "xfer",
+              "record_seq": 7,
+              "xfer_index": 3,
+              "pid": 776,
+              "dir": "write",
+              "fd": 6,
+              "value": 864,
+              "hex": "00000360",
+              "return_addr": null,
+              "note": ""
+            },
+            {
+              "run": "run1-normal",
+              "kind": "xfer",
+              "record_seq": 8,
+              "xfer_index": 4,
+              "pid": 775,
+              "dir": "read",
+              "fd": 5,
+              "value": 864,
+              "hex": "00000360",
+              "return_addr": "0x4012fb",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "claim": "两侧都发出 END(9) 结束观测，父、子进程退出码均为 0，结束同步字 0 双向可读，交接完整收口",
+          "refs": [
+            {
+              "run": "run1-normal",
+              "kind": "tick",
+              "record_seq": 9,
+              "tick_index": 4,
+              "pid": 776,
+              "station": 2,
+              "phase": 5,
+              "epoch": 0,
+              "action": 9,
+              "action_name": "END",
+              "sample": 0,
+              "note": ""
+            },
+            {
+              "run": "run1-normal",
+              "kind": "tick",
+              "record_seq": 11,
+              "tick_index": 6,
+              "pid": 775,
+              "station": 1,
+              "phase": 5,
+              "epoch": 0,
+              "action": 9,
+              "action_name": "END",
+              "sample": 0,
+              "note": ""
+            },
+            {
+              "run": "run1-normal",
+              "kind": "xfer",
+              "record_seq": 12,
+              "xfer_index": 5,
+              "pid": 775,
+              "dir": "write",
+              "fd": 4,
+              "value": 0,
+              "hex": "00000000",
+              "return_addr": null,
+              "note": ""
+            },
+            {
+              "run": "run1-normal",
+              "kind": "xfer",
+              "record_seq": 13,
+              "xfer_index": 6,
+              "pid": 776,
+              "dir": "read",
+              "fd": 3,
+              "value": 0,
+              "hex": "00000000",
+              "return_addr": "0x401431",
+              "note": ""
+            },
+            {
+              "run": "run1-normal",
+              "kind": "proc",
+              "record_seq": 14,
+              "pid": 776,
+              "what": "exit",
+              "child_pid": null,
+              "code": 0,
+              "signal": null
+            },
+            {
+              "run": "run1-normal",
+              "kind": "proc",
+              "record_seq": 15,
+              "pid": 775,
+              "what": "exit",
+              "child_pid": null,
+              "code": 0,
+              "signal": null
+            }
+          ]
+        },
+        {
+          "claim": "本 run 两台控制器持有的箱号不同（558 ≠ 864）且无 FAIL/LATE；成功依据是完整的互相确认链与双侧收口，而非某个最终箱号",
+          "refs": [
+            {
+              "run": "run1-normal",
+              "kind": "tick",
+              "record_seq": 2,
+              "tick_index": 1,
+              "pid": 775,
+              "station": 1,
+              "phase": 0,
+              "epoch": 0,
+              "action": 1,
+              "action_name": "READ",
+              "sample": 558,
+              "note": ""
+            },
+            {
+              "run": "run1-normal",
+              "kind": "tick",
+              "record_seq": 5,
+              "tick_index": 2,
+              "pid": 776,
+              "station": 2,
+              "phase": 0,
+              "epoch": 0,
+              "action": 1,
+              "action_name": "READ",
+              "sample": 864,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "seq": 1,
+          "kind": "proc",
+          "pid": 775,
+          "role": "父",
+          "text": "fork 出子控制器 pid=776"
+        },
+        {
+          "seq": 2,
+          "kind": "tick",
+          "pid": 775,
+          "role": "父/1号门进程",
+          "text": "父/1号门进程 tick#1 station=1 phase=0 epoch=0 action=1(READ) sample=558"
+        },
+        {
+          "seq": 3,
+          "kind": "xfer",
+          "pid": 775,
+          "role": "父",
+          "text": "父 管道write fd=4 4字节值=558 (0000022e)"
+        },
+        {
+          "seq": 4,
+          "kind": "xfer",
+          "pid": 776,
+          "role": "子",
+          "text": "子 管道read fd=3 4字节值=558 (0000022e) 返回点=0x4011d7"
+        },
+        {
+          "seq": 5,
+          "kind": "tick",
+          "pid": 776,
+          "role": "子/2号门进程",
+          "text": "子/2号门进程 tick#2 station=2 phase=0 epoch=0 action=1(READ) sample=864"
+        },
+        {
+          "seq": 6,
+          "kind": "tick",
+          "pid": 776,
+          "role": "子/2号门进程",
+          "text": "子/2号门进程 tick#3 station=2 phase=1 epoch=0 action=2(CONFIRM) sample=558"
+        },
+        {
+          "seq": 7,
+          "kind": "xfer",
+          "pid": 776,
+          "role": "子",
+          "text": "子 管道write fd=6 4字节值=864 (00000360)"
+        },
+        {
+          "seq": 8,
+          "kind": "xfer",
+          "pid": 775,
+          "role": "父",
+          "text": "父 管道read fd=5 4字节值=864 (00000360) 返回点=0x4012fb"
+        },
+        {
+          "seq": 9,
+          "kind": "tick",
+          "pid": 776,
+          "role": "子/2号门进程",
+          "text": "子/2号门进程 tick#4 station=2 phase=5 epoch=0 action=9(END) sample=0"
+        },
+        {
+          "seq": 10,
+          "kind": "tick",
+          "pid": 775,
+          "role": "父/1号门进程",
+          "text": "父/1号门进程 tick#5 station=1 phase=1 epoch=0 action=2(CONFIRM) sample=864"
+        },
+        {
+          "seq": 11,
+          "kind": "tick",
+          "pid": 775,
+          "role": "父/1号门进程",
+          "text": "父/1号门进程 tick#6 station=1 phase=5 epoch=0 action=9(END) sample=0"
+        },
+        {
+          "seq": 12,
+          "kind": "xfer",
+          "pid": 775,
+          "role": "父",
+          "text": "父 管道write fd=4 4字节值=0 (00000000)"
+        },
+        {
+          "seq": 13,
+          "kind": "xfer",
+          "pid": 776,
+          "role": "子",
+          "text": "子 管道read fd=3 4字节值=0 (00000000) 返回点=0x401431"
+        },
+        {
+          "seq": 14,
+          "kind": "proc",
+          "pid": 776,
+          "role": "子",
+          "text": "进程退出 code=0 signal=None"
+        },
+        {
+          "seq": 15,
+          "kind": "proc",
+          "pid": 775,
+          "role": "父",
+          "text": "进程退出 code=0 signal=None"
+        }
+      ]
+    },
+    {
+      "run_id": "run2-edge",
+      "mode": "edge",
+      "nonce": "6d7270a71016e6a0",
+      "pids": {
+        "root_parent_controller": 777,
+        "forked_child_controller": 778
+      },
+      "terminal_stdout": "trial ended\n",
+      "box_namespace": {
+        "root_station": 1,
+        "root_local_id": 747,
+        "child_station": 2,
+        "child_local_id": 747,
+        "same_number_near_switch": true
+      },
+      "verdict": "rejected",
+      "verdict_zh": "被拒绝交接",
+      "design_mode_expected": "rejected",
+      "design_consistent": true,
+      "checks": {
+        "root_read_is_a": true,
+        "child_read_is_b": true,
+        "wire_parent_write_a": true,
+        "wire_child_read_a": true,
+        "wire_child_write_b": true,
+        "wire_parent_read_b": true,
+        "child_confirm_matches_a": true,
+        "root_confirm_matches_b": true,
+        "both_end": true,
+        "both_exit_zero": true,
+        "terminal_identical": true
+      },
+      "exit_codes": {
+        "root": 0,
+        "child": 0
+      },
+      "counts": {
+        "ticks": 10,
+        "xfers": 6,
+        "events": 19
+      },
+      "basis": [
+        {
+          "claim": "切换阶段出现 action=FAIL(8) 观测，交接被一侧控制器明确拒绝",
+          "refs": [
+            {
+              "run": "run2-edge",
+              "kind": "tick",
+              "record_seq": 11,
+              "tick_index": 6,
+              "pid": 778,
+              "station": 1,
+              "phase": 3,
+              "epoch": 1,
+              "action": 8,
+              "action_name": "FAIL",
+              "sample": 747,
+              "note": "FAIL 是枚举中唯一的拒绝信号"
+            }
+          ]
+        },
+        {
+          "claim": "两台控制器在切换附近持有同一箱号 747：父侧 READ 与子侧 READ 样本相同，且管道四个方向的载荷全部为 747",
+          "refs": [
+            {
+              "run": "run2-edge",
+              "kind": "tick",
+              "record_seq": 2,
+              "tick_index": 1,
+              "pid": 777,
+              "station": 1,
+              "phase": 0,
+              "epoch": 0,
+              "action": 1,
+              "action_name": "READ",
+              "sample": 747,
+              "note": "父侧/1号门首次 READ 本地箱号"
+            },
+            {
+              "run": "run2-edge",
+              "kind": "tick",
+              "record_seq": 5,
+              "tick_index": 2,
+              "pid": 778,
+              "station": 2,
+              "phase": 0,
+              "epoch": 0,
+              "action": 1,
+              "action_name": "READ",
+              "sample": 747,
+              "note": "子侧/2号门首次 READ 本地箱号"
+            },
+            {
+              "run": "run2-edge",
+              "kind": "xfer",
+              "record_seq": 3,
+              "xfer_index": 1,
+              "pid": 777,
+              "dir": "write",
+              "fd": 4,
+              "value": 747,
+              "hex": "000002eb",
+              "return_addr": null,
+              "note": "父→子 wire 载荷"
+            },
+            {
+              "run": "run2-edge",
+              "kind": "xfer",
+              "record_seq": 4,
+              "xfer_index": 2,
+              "pid": 778,
+              "dir": "read",
+              "fd": 3,
+              "value": 747,
+              "hex": "000002eb",
+              "return_addr": "0x4011d7",
+              "note": "子侧读 wire 载荷"
+            },
+            {
+              "run": "run2-edge",
+              "kind": "xfer",
+              "record_seq": 7,
+              "xfer_index": 3,
+              "pid": 778,
+              "dir": "write",
+              "fd": 6,
+              "value": 747,
+              "hex": "000002eb",
+              "return_addr": null,
+              "note": "子→父 ack 载荷"
+            },
+            {
+              "run": "run2-edge",
+              "kind": "xfer",
+              "record_seq": 8,
+              "xfer_index": 4,
+              "pid": 777,
+              "dir": "read",
+              "fd": 5,
+              "value": 747,
+              "hex": "000002eb",
+              "return_addr": "0x4012fb",
+              "note": "父侧读 ack 载荷"
+            }
+          ]
+        },
+        {
+          "claim": "切换后再次确认不对称：一侧在 epoch=1 发出 CONFIRM，另一侧发出 FAIL——同号现场下只有一边能/愿意再次确认",
+          "refs": [
+            {
+              "run": "run2-edge",
+              "kind": "tick",
+              "record_seq": 14,
+              "tick_index": 9,
+              "pid": 777,
+              "station": 2,
+              "phase": 3,
+              "epoch": 1,
+              "action": 2,
+              "action_name": "CONFIRM",
+              "sample": 747,
+              "note": "epoch=1 再次 CONFIRM"
+            },
+            {
+              "run": "run2-edge",
+              "kind": "tick",
+              "record_seq": 11,
+              "tick_index": 6,
+              "pid": 778,
+              "station": 1,
+              "phase": 3,
+              "epoch": 1,
+              "action": 8,
+              "action_name": "FAIL",
+              "sample": 747,
+              "note": "epoch=1 FAIL"
+            },
+            {
+              "run": "run2-edge",
+              "kind": "tick",
+              "record_seq": 9,
+              "tick_index": 4,
+              "pid": 778,
+              "station": 1,
+              "phase": 2,
+              "epoch": 1,
+              "action": 5,
+              "action_name": "SWITCH",
+              "sample": 747,
+              "note": "SWITCH"
+            },
+            {
+              "run": "run2-edge",
+              "kind": "tick",
+              "record_seq": 12,
+              "tick_index": 7,
+              "pid": 777,
+              "station": 2,
+              "phase": 2,
+              "epoch": 1,
+              "action": 5,
+              "action_name": "SWITCH",
+              "sample": 747,
+              "note": "SWITCH"
+            }
+          ]
+        },
+        {
+          "claim": "终端摘要仍为 'trial ended' 且两进程退出码均为 0，仅凭终端/最终箱号会误判为成功；结论来自动作流而非箱号",
+          "refs": [
+            {
+              "run": "run2-edge",
+              "kind": "proc",
+              "record_seq": 18,
+              "pid": 778,
+              "what": "exit",
+              "child_pid": null,
+              "code": 0,
+              "signal": null
+            },
+            {
+              "run": "run2-edge",
+              "kind": "proc",
+              "record_seq": 19,
+              "pid": 777,
+              "what": "exit",
+              "child_pid": null,
+              "code": 0,
+              "signal": null
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "seq": 1,
+          "kind": "proc",
+          "pid": 777,
+          "role": "父",
+          "text": "fork 出子控制器 pid=778"
+        },
+        {
+          "seq": 2,
+          "kind": "tick",
+          "pid": 777,
+          "role": "父/1号门进程",
+          "text": "父/1号门进程 tick#1 station=1 phase=0 epoch=0 action=1(READ) sample=747"
+        },
+        {
+          "seq": 3,
+          "kind": "xfer",
+          "pid": 777,
+          "role": "父",
+          "text": "父 管道write fd=4 4字节值=747 (000002eb)"
+        },
+        {
+          "seq": 4,
+          "kind": "xfer",
+          "pid": 778,
+          "role": "子",
+          "text": "子 管道read fd=3 4字节值=747 (000002eb) 返回点=0x4011d7"
+        },
+        {
+          "seq": 5,
+          "kind": "tick",
+          "pid": 778,
+          "role": "子/2号门进程",
+          "text": "子/2号门进程 tick#2 station=2 phase=0 epoch=0 action=1(READ) sample=747"
+        },
+        {
+          "seq": 6,
+          "kind": "tick",
+          "pid": 778,
+          "role": "子/2号门进程",
+          "text": "子/2号门进程 tick#3 station=2 phase=1 epoch=0 action=2(CONFIRM) sample=747"
+        },
+        {
+          "seq": 7,
+          "kind": "xfer",
+          "pid": 778,
+          "role": "子",
+          "text": "子 管道write fd=6 4字节值=747 (000002eb)"
+        },
+        {
+          "seq": 8,
+          "kind": "xfer",
+          "pid": 777,
+          "role": "父",
+          "text": "父 管道read fd=5 4字节值=747 (000002eb) 返回点=0x4012fb"
+        },
+        {
+          "seq": 9,
+          "kind": "tick",
+          "pid": 778,
+          "role": "子/2号门进程",
+          "text": "子/2号门进程 tick#4 station=1 phase=2 epoch=1 action=5(SWITCH) sample=747"
+        },
+        {
+          "seq": 10,
+          "kind": "tick",
+          "pid": 777,
+          "role": "父/1号门进程",
+          "text": "父/1号门进程 tick#5 station=1 phase=1 epoch=0 action=2(CONFIRM) sample=747"
+        },
+        {
+          "seq": 11,
+          "kind": "tick",
+          "pid": 778,
+          "role": "子/2号门进程",
+          "text": "子/2号门进程 tick#6 station=1 phase=3 epoch=1 action=8(FAIL) sample=747"
+        },
+        {
+          "seq": 12,
+          "kind": "tick",
+          "pid": 777,
+          "role": "父/1号门进程",
+          "text": "父/1号门进程 tick#7 station=2 phase=2 epoch=1 action=5(SWITCH) sample=747"
+        },
+        {
+          "seq": 13,
+          "kind": "tick",
+          "pid": 778,
+          "role": "子/2号门进程",
+          "text": "子/2号门进程 tick#8 station=2 phase=5 epoch=1 action=9(END) sample=0"
+        },
+        {
+          "seq": 14,
+          "kind": "tick",
+          "pid": 777,
+          "role": "父/1号门进程",
+          "text": "父/1号门进程 tick#9 station=2 phase=3 epoch=1 action=2(CONFIRM) sample=747"
+        },
+        {
+          "seq": 15,
+          "kind": "tick",
+          "pid": 777,
+          "role": "父/1号门进程",
+          "text": "父/1号门进程 tick#10 station=1 phase=5 epoch=1 action=9(END) sample=0"
+        },
+        {
+          "seq": 16,
+          "kind": "xfer",
+          "pid": 777,
+          "role": "父",
+          "text": "父 管道write fd=4 4字节值=0 (00000000)"
+        },
+        {
+          "seq": 17,
+          "kind": "xfer",
+          "pid": 778,
+          "role": "子",
+          "text": "子 管道read fd=3 4字节值=0 (00000000) 返回点=0x40149c"
+        },
+        {
+          "seq": 18,
+          "kind": "proc",
+          "pid": 778,
+          "role": "子",
+          "text": "进程退出 code=0 signal=None"
+        },
+        {
+          "seq": 19,
+          "kind": "proc",
+          "pid": 777,
+          "role": "父",
+          "text": "进程退出 code=0 signal=None"
+        }
+      ]
+    },
+    {
+      "run_id": "run3-early",
+      "mode": "early",
+      "nonce": "511f3525b826857d",
+      "pids": {
+        "root_parent_controller": 779,
+        "forked_child_controller": 780
+      },
+      "terminal_stdout": "trial ended\n",
+      "box_namespace": {
+        "root_station": 1,
+        "root_local_id": 923,
+        "child_station": 2,
+        "child_local_id": 689,
+        "same_number_near_switch": false
+      },
+      "verdict": "unfinished",
+      "verdict_zh": "未结束交接",
+      "design_mode_expected": "unfinished",
+      "design_consistent": true,
+      "checks": {
+        "root_read_is_a": true,
+        "child_read_is_b": true,
+        "wire_parent_write_a": true,
+        "wire_child_read_a": true,
+        "wire_child_write_b": true,
+        "wire_parent_read_b": true,
+        "child_confirm_matches_a": true,
+        "root_confirm_matches_b": true,
+        "both_end": false,
+        "both_exit_zero": false,
+        "terminal_identical": true
+      },
+      "exit_codes": {
+        "root": 0,
+        "child": 7
+      },
+      "counts": {
+        "ticks": 7,
+        "xfers": 6,
+        "events": 16
+      },
+      "basis": [
+        {
+          "claim": "子控制器（2号门）在 epoch=0 互相确认之后再无任何切换阶段观测，其最后一条记录是 epoch=0 的 CONFIRM；切换(SWITCH)、epoch=1 CONFIRM 与 END 全部只由父侧独自发出",
+          "refs": [
+            {
+              "run": "run3-early",
+              "kind": "tick",
+              "record_seq": 6,
+              "tick_index": 3,
+              "pid": 780,
+              "station": 2,
+              "phase": 1,
+              "epoch": 0,
+              "action": 2,
+              "action_name": "CONFIRM",
+              "sample": 923,
+              "note": "子侧最后一条观测"
+            },
+            {
+              "run": "run3-early",
+              "kind": "tick",
+              "record_seq": 10,
+              "tick_index": 5,
+              "pid": 779,
+              "station": 2,
+              "phase": 2,
+              "epoch": 1,
+              "action": 5,
+              "action_name": "SWITCH",
+              "sample": 689,
+              "note": "父侧独自完成的切换阶段"
+            },
+            {
+              "run": "run3-early",
+              "kind": "tick",
+              "record_seq": 11,
+              "tick_index": 6,
+              "pid": 779,
+              "station": 2,
+              "phase": 3,
+              "epoch": 1,
+              "action": 2,
+              "action_name": "CONFIRM",
+              "sample": 689,
+              "note": "父侧独自完成的切换阶段"
+            },
+            {
+              "run": "run3-early",
+              "kind": "tick",
+              "record_seq": 12,
+              "tick_index": 7,
+              "pid": 779,
+              "station": 1,
+              "phase": 5,
+              "epoch": 1,
+              "action": 9,
+              "action_name": "END",
+              "sample": 0,
+              "note": "父侧独自完成的切换阶段"
+            }
+          ]
+        },
+        {
+          "claim": "子控制器退出码为 7，正好等于动作枚举 LATE(7)——提前离场、交接停在切换中途（未结束）",
+          "refs": [
+            {
+              "run": "run3-early",
+              "kind": "proc",
+              "record_seq": 15,
+              "pid": 780,
+              "what": "exit",
+              "child_pid": null,
+              "code": 7,
+              "signal": null
+            }
+          ]
+        },
+        {
+          "claim": "管道侧证：子侧在初始交换后还读取了父侧的结束同步字 0；父侧 waitpid 仅按状态低 7 位判正常（子 _exit(7) 的状态 0x0700 同样满足），所以终端仍打印与其它档位相同的摘要",
+          "refs": [
+            {
+              "run": "run3-early",
+              "kind": "xfer",
+              "record_seq": 14,
+              "xfer_index": 6,
+              "pid": 780,
+              "dir": "read",
+              "fd": 3,
+              "value": 0,
+              "hex": "00000000",
+              "return_addr": "0x40123b",
+              "note": "early 分支在切换前的第二次阻塞读，随后即以 LATE(7) 退出"
+            },
+            {
+              "run": "run3-early",
+              "kind": "xfer",
+              "record_seq": 13,
+              "xfer_index": 5,
+              "pid": 779,
+              "dir": "write",
+              "fd": 4,
+              "value": 0,
+              "hex": "00000000",
+              "return_addr": null,
+              "note": "父侧发出的结束同步 0"
+            }
+          ]
+        },
+        {
+          "claim": "本 run 两箱号不同（父 923 / 子 689），问题不在同号冲突，而在一侧未参与切换；不能用最终箱号判断",
+          "refs": [
+            {
+              "run": "run3-early",
+              "kind": "tick",
+              "record_seq": 2,
+              "tick_index": 1,
+              "pid": 779,
+              "station": 1,
+              "phase": 0,
+              "epoch": 0,
+              "action": 1,
+              "action_name": "READ",
+              "sample": 923,
+              "note": ""
+            },
+            {
+              "run": "run3-early",
+              "kind": "tick",
+              "record_seq": 5,
+              "tick_index": 2,
+              "pid": 780,
+              "station": 2,
+              "phase": 0,
+              "epoch": 0,
+              "action": 1,
+              "action_name": "READ",
+              "sample": 689,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "seq": 1,
+          "kind": "proc",
+          "pid": 779,
+          "role": "父",
+          "text": "fork 出子控制器 pid=780"
+        },
+        {
+          "seq": 2,
+          "kind": "tick",
+          "pid": 779,
+          "role": "父/1号门进程",
+          "text": "父/1号门进程 tick#1 station=1 phase=0 epoch=0 action=1(READ) sample=923"
+        },
+        {
+          "seq": 3,
+          "kind": "xfer",
+          "pid": 779,
+          "role": "父",
+          "text": "父 管道write fd=4 4字节值=923 (0000039b)"
+        },
+        {
+          "seq": 4,
+          "kind": "xfer",
+          "pid": 780,
+          "role": "子",
+          "text": "子 管道read fd=3 4字节值=923 (0000039b) 返回点=0x4011d7"
+        },
+        {
+          "seq": 5,
+          "kind": "tick",
+          "pid": 780,
+          "role": "子/2号门进程",
+          "text": "子/2号门进程 tick#2 station=2 phase=0 epoch=0 action=1(READ) sample=689"
+        },
+        {
+          "seq": 6,
+          "kind": "tick",
+          "pid": 780,
+          "role": "子/2号门进程",
+          "text": "子/2号门进程 tick#3 station=2 phase=1 epoch=0 action=2(CONFIRM) sample=923"
+        },
+        {
+          "seq": 7,
+          "kind": "xfer",
+          "pid": 780,
+          "role": "子",
+          "text": "子 管道write fd=6 4字节值=689 (000002b1)"
+        },
+        {
+          "seq": 8,
+          "kind": "xfer",
+          "pid": 779,
+          "role": "父",
+          "text": "父 管道read fd=5 4字节值=689 (000002b1) 返回点=0x4012fb"
+        },
+        {
+          "seq": 9,
+          "kind": "tick",
+          "pid": 779,
+          "role": "父/1号门进程",
+          "text": "父/1号门进程 tick#4 station=1 phase=1 epoch=0 action=2(CONFIRM) sample=689"
+        },
+        {
+          "seq": 10,
+          "kind": "tick",
+          "pid": 779,
+          "role": "父/1号门进程",
+          "text": "父/1号门进程 tick#5 station=2 phase=2 epoch=1 action=5(SWITCH) sample=689"
+        },
+        {
+          "seq": 11,
+          "kind": "tick",
+          "pid": 779,
+          "role": "父/1号门进程",
+          "text": "父/1号门进程 tick#6 station=2 phase=3 epoch=1 action=2(CONFIRM) sample=689"
+        },
+        {
+          "seq": 12,
+          "kind": "tick",
+          "pid": 779,
+          "role": "父/1号门进程",
+          "text": "父/1号门进程 tick#7 station=1 phase=5 epoch=1 action=9(END) sample=0"
+        },
+        {
+          "seq": 13,
+          "kind": "xfer",
+          "pid": 779,
+          "role": "父",
+          "text": "父 管道write fd=4 4字节值=0 (00000000)"
+        },
+        {
+          "seq": 14,
+          "kind": "xfer",
+          "pid": 780,
+          "role": "子",
+          "text": "子 管道read fd=3 4字节值=0 (00000000) 返回点=0x40123b"
+        },
+        {
+          "seq": 15,
+          "kind": "proc",
+          "pid": 780,
+          "role": "子",
+          "text": "进程退出 code=7 signal=None"
+        },
+        {
+          "seq": 16,
+          "kind": "proc",
+          "pid": 779,
+          "role": "父",
+          "text": "进程退出 code=0 signal=None"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "evidence_within_budget": true,
+    "required_modes_present": true,
+    "missing_modes": [],
+    "all_design_consistent": true,
+    "no_indeterminate": true
+  }
+}
